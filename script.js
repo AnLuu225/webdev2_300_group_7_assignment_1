@@ -1,53 +1,74 @@
+// kg to LB is r to l
+const header2 = document.getElementById("header2");
+const conversionDirectionSel = document.getElementById("conversionDirection");
+const conversionDirectionRL = document.getElementById("rToL");
+const conversionDirectionLR = document.getElementById("lToR");
+
+const input = document.getElementById("input");
+const result = document.getElementById("result");
+
+let currentTab = "Weight";
+
+// All Worded Conversions
+const conversions = {
+    Weight: ["Kilogram", "Pound", 2.20462262],
+    Distance: ["Miles", "Kilometer", 1.609344],
+    Temperature: ["Fahrenheit", "Celsius", [(num) => {return (num - 32) * (5/9)}, (num) => {return(num * (9/5)) + 32}]],
+};
+
 function showTab(tabId) {
+    header2.innerText = tabId + " Converter";
+    conversionDirectionLR.innerText = conversions[tabId][0] + " → " + conversions[tabId][1];
+    conversionDirectionRL.innerText = conversions[tabId][1] + " → " + conversions[tabId][0];
 
-    document.getElementById("weight").classList.add("hidden");
-    document.getElementById("distance").classList.add("hidden");
-    document.getElementById("temperature").classList.add("hidden");
-
-    document.getElementById(tabId).classList.remove("hidden");
+    currentTab = tabId;
 }
 
-function createConverter(fromUnit, toUnit) {
+function lToR(arr) {
+    const valuesArray = [];
 
-    return (value) => {
-
-        const convertSingle = (num) => {
-
-            if (fromUnit === "kg" && toUnit === "lb")
-                return num * 2.20462;
-
-            if (fromUnit === "lb" && toUnit === "kg")
-                return num * 0.453592;
-
-            if (fromUnit === "km" && toUnit === "mi")
-                return num * 0.621371;
-
-            if (fromUnit === "mi" && toUnit === "km")
-                return num * 1.60934;
-
-            if (fromUnit === "c" && toUnit === "f")
-                return (num * 9 / 5) + 32;
-
-            if (fromUnit === "f" && toUnit === "c")
-                return (num - 32) * 5 / 9;
-        };
-
-        if (Array.isArray(value)) {
-            return value.map(convertSingle);
+    if (currentTab == "Temperature") {
+        if (Array.isArray(arr)) {
+            for (let i=0; i < arr.length; i++) {
+                valuesArray.push(conversions["Temperature"][2][0](arr[i]));
+            }
+        } else {
+            valuesArray.push(conversions["Temperature"][2][0](arr));
         }
-
-        return convertSingle(value);
-    };
+    } else {
+        if(Array.isArray(arr)){
+            for (let i=0; i < arr.length; i++) {
+                valuesArray.push(arr[i] * conversions[currentTab][2]);
+            }
+        } else {
+            valuesArray.push(arr / conversions[currentTab][2]);
+        }
+    }
+    return valuesArray;
 }
 
-const kgToLb = createConverter("kg", "lb");
-const lbToKg = createConverter("lb", "kg");
+function rToL(arr) {
+    const valuesArray = [];
 
-const kmToMi = createConverter("km", "mi");
-const miToKm = createConverter("mi", "km");
-
-const cToF = createConverter("c", "f");
-const fToC = createConverter("f", "c");
+    if (currentTab == "Temperature") {
+        if (Array.isArray(arr)) {
+            for (let i=0; i < arr.length; i++) {
+                valuesArray.push(conversions["Temperature"][2][1](arr[i]));
+            }
+        } else {
+            valuesArray.push(conversions["Temperature"][2][1](arr));
+        }
+    } else {
+        if (Array.isArray(arr)){
+            for (let i=0; i < arr.length; i++) {
+                valuesArray.push(arr[i] / conversions[currentTab][2]);
+            }
+        } else {
+            valuesArray.push(arr / conversions[currentTab][2]);
+        }
+    }
+    return valuesArray;
+}
 
 function parseInput(input) {
 
@@ -56,76 +77,18 @@ function parseInput(input) {
         return input
             .split(",")
             .map(value => Number(value.trim()));
-    }
+    } 
 
-    return Number(input);
+    return input;
 }
 
-function convertWeight() {
+function convert() {
 
-    const input =
-        document.getElementById("weightInput").value;
+    const parsed = parseInput(input.value);
 
-    const direction =
-        document.getElementById("weightDirection").value;
-
-    const parsed =
-        parseInput(input);
-
-    let result;
-
-    if (direction === "kgToLb") {
-        result = kgToLb(parsed);
+    if (conversionDirectionSel.value === "lToR") {
+        result.innerText = `Your value(s) for ${currentTab} are:  ${JSON.stringify(lToR(parsed))}`;
     } else {
-        result = lbToKg(parsed);
+        result.innerText = `Your value(s) for ${currentTab} are:  ${JSON.stringify(rToL(parsed))}`;
     }
-
-    document.getElementById("weightResult").innerText =
-        JSON.stringify(result);
-}
-
-function convertDistance() {
-
-    const input =
-        document.getElementById("distanceInput").value;
-
-    const direction =
-        document.getElementById("distanceDirection").value;
-
-    const parsed =
-        parseInput(input);
-
-    let result;
-
-    if (direction === "kmToMi") {
-        result = kmToMi(parsed);
-    } else {
-        result = miToKm(parsed);
-    }
-
-    document.getElementById("distanceResult").innerText =
-        JSON.stringify(result);
-}
-
-function convertTemperature() {
-
-    const input =
-        document.getElementById("temperatureInput").value;
-
-    const direction =
-        document.getElementById("temperatureDirection").value;
-
-    const parsed =
-        parseInput(input);
-
-    let result;
-
-    if (direction === "cToF") {
-        result = cToF(parsed);
-    } else {
-        result = fToC(parsed);
-    }
-
-    document.getElementById("temperatureResult").innerText =
-        JSON.stringify(result);
 }

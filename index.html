@@ -17,15 +17,15 @@ Navbar
 <nav class="bg-blue-600 text-white p-4">
     <div class="flex justify-center gap-6 font-semibold">
 
-        <button onclick="showTab('weight')" class="hover:underline">
+        <button onclick="showTab('Weight')" class="hover:underline">
             Weight
         </button>
 
-        <button onclick="showTab('distance')" class="hover:underline">
+        <button onclick="showTab('Distance')" class="hover:underline">
             Distance
         </button>
 
-        <button onclick="showTab('temperature')" class="hover:underline">
+        <button onclick="showTab('Temperature')" class="hover:underline">
             Temperature
         </button>
 
@@ -38,92 +38,33 @@ main
 <main class="max-w-3xl mx-auto p-6">
 
     <!-----------------------
-    weight converter
+    Average converter
     ------------------------->
-    <section id="weight" class="bg-white p-6 rounded-lg shadow">
+    <section class="bg-white p-6 rounded-lg shadow">
 
-        <h2 class="text-2xl font-bold mb-4">Weight Converter</h2>
+        <h2 id="header2" class="text-2xl font-bold mb-4">Weight Converter</h2>
 
-        <select id="weightDirection" class="border p-2 w-full mb-3">
-            <option value="kgToLb">Kilograms → Pounds</option>
-            <option value="lbToKg">Pounds → Kilograms</option>
+        <select id="conversionDirection" class="border p-2 w-full mb-3">
+            <option id="lToR" value="lToR">Kilograms → Pounds</option>
+            <option id="rToL" value="rToL">Pounds → Kilograms</option>
         </select>
 
         <input
-            id="weightInput"
+            id="input"
             class="border p-2 w-full mb-3"
-            placeholder="Enter value (e.g. 10 or 10,20,30)"
+            placeholder="Enter numbered value (e.g. 10 or 10,20,30)"
         />
 
         <button
-            onclick="convertWeight()"
+            onclick="convert()"
             class="bg-blue-600 text-white px-4 py-2 rounded"
         >
             Convert
         </button>
 
-        <div id="weightResult" class="mt-4 font-semibold"></div>
+        <div id="result" class="mt-4 font-semibold"></div>
 
     </section>
-
-    <!-----------------------
-    distance converter
-    ------------------------->
-    <section id="distance" class="hidden bg-white p-6 rounded-lg shadow">
-
-        <h2 class="text-2xl font-bold mb-4">Distance Converter</h2>
-
-        <select id="distanceDirection" class="border p-2 w-full mb-3">
-            <option value="kmToMi">Kilometres → Miles</option>
-            <option value="miToKm">Miles → Kilometres</option>
-        </select>
-
-        <input
-            id="distanceInput"
-            class="border p-2 w-full mb-3"
-            placeholder="Enter value (e.g. 10 or 10,20,30)"
-        />
-
-        <button
-            onclick="convertDistance()"
-            class="bg-blue-600 text-white px-4 py-2 rounded"
-        >
-            Convert
-        </button>
-
-        <div id="distanceResult" class="mt-4 font-semibold"></div>
-
-    </section>
-
-    <!-----------------------
-    tempterature converter
-    ------------------------->
-    <section id="temperature" class="hidden bg-white p-6 rounded-lg shadow">
-
-        <h2 class="text-2xl font-bold mb-4">Temperature Converter</h2>
-
-        <select id="temperatureDirection" class="border p-2 w-full mb-3">
-            <option value="cToF">Celsius → Fahrenheit</option>
-            <option value="fToC">Fahrenheit → Celsius</option>
-        </select>
-
-        <input
-            id="temperatureInput"
-            class="border p-2 w-full mb-3"
-            placeholder="Enter value (e.g. 10 or 10,20,30)"
-        />
-
-        <button
-            onclick="convertTemperature()"
-            class="bg-blue-600 text-white px-4 py-2 rounded"
-        >
-            Convert
-        </button>
-
-        <div id="temperatureResult" class="mt-4 font-semibold"></div>
-
-    </section>
-
 </main>
 
 <!-----------------------
