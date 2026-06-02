@@ -11,8 +11,8 @@ let currentTab = "Weight";
 
 // All Worded Conversions
 const conversions = {
-    Weight: ["Kilogram", "Pound", 2.20462262],
-    Distance: ["Miles", "Kilometer", 1.609344],
+    Weight: ["Kilograms", "Pounds", [(num) => {return num * 2.20462262}, (num) => {return num / 2.20462262}]],
+    Distance: ["Miles", "Kilometers", [(num) => {return num * 1.609344}, (num) => {return num / 1.609344}]],
     Temperature: ["Fahrenheit", "Celsius", [(num) => {return (num - 32) * (5/9)}, (num) => {return(num * (9/5)) + 32}]],
 };
 
@@ -24,58 +24,61 @@ function showTab(tabId) {
     currentTab = tabId;
 }
 
-function lToR(arr) {
-    const valuesArray = [];
+function conversionFunction(from, to) {
+    const parsed = parseInput(input.value);
 
-    if (currentTab == "Temperature") {
-        if (Array.isArray(arr)) {
-            for (let i=0; i < arr.length; i++) {
-                valuesArray.push(conversions["Temperature"][2][0](arr[i]));
-            }
-        } else {
-            valuesArray.push(conversions["Temperature"][2][0](arr));
-        }
-    } else {
-        if(Array.isArray(arr)){
-            for (let i=0; i < arr.length; i++) {
-                valuesArray.push(arr[i] * conversions[currentTab][2]);
-            }
-        } else {
-            valuesArray.push(arr / conversions[currentTab][2]);
-        }
-    }
-    return valuesArray;
-}
+    const bro = (arr) => { 
+        const valuesArray = [];
 
-function rToL(arr) {
-    const valuesArray = [];
+        console.log(arr);
+        if (from == conversions[currentTab][0] && to == conversions[currentTab][1]) {
+            
+            if (Array.isArray(arr)) {
+                for (let i=0; i < arr.length; i++) {
+                    valuesArray.push(conversions[currentTab][2][0](arr[i]));
+                }
+            } else {
+                valuesArray.push(conversions[currentTab][2][0](arr));
+            }
+            
+            return valuesArray;
 
-    if (currentTab == "Temperature") {
-        if (Array.isArray(arr)) {
-            for (let i=0; i < arr.length; i++) {
-                valuesArray.push(conversions["Temperature"][2][1](arr[i]));
-            }
         } else {
-            valuesArray.push(conversions["Temperature"][2][1](arr));
-        }
-    } else {
-        if (Array.isArray(arr)){
-            for (let i=0; i < arr.length; i++) {
-                valuesArray.push(arr[i] / conversions[currentTab][2]);
+
+            if (Array.isArray(arr)) {
+                for (let i=0; i < arr.length; i++) {
+                    valuesArray.push(conversions[currentTab][2][1](arr[i]));
+                }
+            } else {
+                valuesArray.push(conversions[currentTab][2][1](arr));
             }
-        } else {
-            valuesArray.push(arr / conversions[currentTab][2]);
+            
+            return valuesArray;
         }
     }
-    return valuesArray;
+    
+    return bro(parsed);
 }
 
-function parseInput(input) {
+/* 
+3.	Create a higher-order JavaScript function that takes in two parameters: 
+•	The unit of measurement to convert from
+•	The unit of measurement to convert to
+The function should return a conversion function that uses arrow notation to perform
+ the conversion. The conversion function should take in a single value or an array 
+ of values and return the converted value or array of converted values.
+*/
 
-    if (input.includes(",")) {
+function parseInput(input, text = ",") {
 
+    if (input.includes(text)) {
+        if (text != ",") {
+            return input 
+                .split(text)
+                .map(value=> String(value.trim()));
+        }
         return input
-            .split(",")
+            .split(text)
             .map(value => Number(value.trim()));
     } 
 
@@ -84,11 +87,10 @@ function parseInput(input) {
 
 function convert() {
 
-    const parsed = parseInput(input.value);
+    const getDir = parseInput(
+        document.getElementById(conversionDirectionSel.value).innerText, "→"
+    );
 
-    if (conversionDirectionSel.value === "lToR") {
-        result.innerText = `Your value(s) for ${currentTab} are:  ${JSON.stringify(lToR(parsed))}`;
-    } else {
-        result.innerText = `Your value(s) for ${currentTab} are:  ${JSON.stringify(rToL(parsed))}`;
-    }
+    result.innerText = `Your value(s) for ${currentTab} are:  ${JSON.stringify(conversionFunction(getDir[0], getDir[1]))}`;
+
 }

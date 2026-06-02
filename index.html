@@ -1,76 +1,69 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Unit Converter</title>
 
     <!-- Tailwind cdn -->
     <script src="https://cdn.tailwindcss.com"></script>
-</head>
+  </head>
 
-<body class="bg-gray-100">
-
-<!-----------------------
+  <body class="bg-gray-100">
+    <!-----------------------
 Navbar
 ------------------------->
-<nav class="bg-blue-600 text-white p-4">
-    <div class="flex justify-center gap-6 font-semibold">
-
+    <nav class="bg-blue-600 text-white p-4">
+      <div class="flex justify-center gap-6 font-semibold">
         <button onclick="showTab('Weight')" class="hover:underline">
-            Weight
+          Weight
         </button>
 
         <button onclick="showTab('Distance')" class="hover:underline">
-            Distance
+          Distance
         </button>
 
         <button onclick="showTab('Temperature')" class="hover:underline">
-            Temperature
+          Temperature
         </button>
-
-    </div>
-</nav>
-
-<!-----------------------
-main
-------------------------->
-<main class="max-w-3xl mx-auto p-6">
+      </div>
+    </nav>
 
     <!-----------------------
+main
+------------------------->
+    <main class="max-w-3xl mx-auto p-6">
+      <!-----------------------
     Average converter
     ------------------------->
-    <section class="bg-white p-6 rounded-lg shadow">
-
+      <section class="bg-white p-6 rounded-lg shadow">
         <h2 id="header2" class="text-2xl font-bold mb-4">Weight Converter</h2>
 
         <select id="conversionDirection" class="border p-2 w-full mb-3">
-            <option id="lToR" value="lToR">Kilograms → Pounds</option>
-            <option id="rToL" value="rToL">Pounds → Kilograms</option>
+          <option id="lToR" value="lToR">Kilograms → Pounds</option>
+          <option id="rToL" value="rToL">Pounds → Kilograms</option>
         </select>
 
         <input
-            id="input"
-            class="border p-2 w-full mb-3"
-            placeholder="Enter numbered value (e.g. 10 or 10,20,30)"
+          id="input"
+          class="border p-2 w-full mb-3"
+          placeholder="Enter numbered value (e.g. 10 or 10,20,30)"
         />
 
         <button
-            onclick="convert()"
-            class="bg-blue-600 text-white px-4 py-2 rounded"
+          onclick="convert()"
+          class="bg-blue-600 text-white px-4 py-2 rounded"
         >
-            Convert
+          Convert
         </button>
 
         <div id="result" class="mt-4 font-semibold"></div>
+      </section>
+    </main>
 
-    </section>
-</main>
-
-<!-----------------------
+    <!-----------------------
 call script
 ------------------------->
-<script src="script.js"></script>
-
-</body>
+    <script src="script.js"></script>
+  </body>
 </html>
